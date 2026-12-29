@@ -30,6 +30,7 @@ export default function Akun() {
               <p className="text-sm text-muted">{b.start_date} · {b.months} bulan · {rupiah(b.price_per_month)} /bulan</p>
               <p className="text-sm font-medium text-warn">{b.status}</p>
             </div>
+            <Link href={`/chat/${b.id}`} className="btn">Chat</Link>
             {b.status === "menunggu" && <button className="btn-outline" onClick={() => cancel(b.id)}>Batalkan</button>}
           </li>
         ))}

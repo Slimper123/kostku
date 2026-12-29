@@ -17,7 +17,7 @@ export default function Pemilik() {
     const { data } = await supabase.from("kost").select("*").eq("owner_id", profile.id).order("created_at");
     setKost(data ?? []);
     const ids = (data ?? []).map((k) => k.id);
-    const r = await supabase.from("bookings").select("*, kost(name)").in("kost_id", ids).eq("status", "menunggu");
+    const r = await supabase.from("bookings").select("*, kost(name)").in("kost_id", ids).in("status", ["menunggu", "disetujui"]).order("created_at", { ascending: false });
     setRequests(r.data ?? []);
   }
   useEffect(() => { if (profile?.role === "pemilik") load(); }, [profile?.id]);
@@ -56,15 +56,18 @@ export default function Pemilik() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section>
-        <h1 className="text-2xl font-bold">Permintaan booking</h1>
-        {!requests.length && <p className="mt-2 text-muted">Belum ada permintaan.</p>}
+        <h1 className="text-2xl font-bold">Booking masuk</h1>
+        {!requests.length && <p className="mt-2 text-muted">Belum ada booking.</p>}
         {requests.map((b) => (
           <div key={b.id} className="card mt-3 p-4">
             <p className="font-semibold">{b.kost?.name}</p>
-            <p className="text-sm text-muted">Masuk {b.start_date} · {b.months} bulan</p>
+            <p className="text-sm text-muted">Masuk {b.start_date} · {b.months} bulan · {b.status}</p>
             <div className="mt-2 flex gap-2">
-              <button className="btn" onClick={() => decide(b.id, "disetujui")}>Setujui</button>
-              <button className="btn-outline" onClick={() => decide(b.id, "ditolak")}>Tolak</button>
+              <Link href={`/chat/${b.id}`} className="btn-outline">Chat</Link>
+              {b.status === "menunggu" && <>
+                <button className="btn" onClick={() => decide(b.id, "disetujui")}>Setujui</button>
+                <button className="btn-outline" onClick={() => decide(b.id, "ditolak")}>Tolak</button>
+              </>}
             </div>
           </div>
         ))}
