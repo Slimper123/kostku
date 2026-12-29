@@ -16,7 +16,7 @@
 | A10-001 | Kegagalan batal dan verifikasi tidak ditampilkan (CWE-755) | Low | Diperbaiki |
 | A07-001 | Konfirmasi email nonaktif, siapa pun bisa daftar dengan email orang lain | Medium | Terbuka |
 | A07-002 | Akun admin dan pemilik belum memakai MFA (CWE-308) | Medium | Terbuka |
-| A07-003 | Panjang password minimal hanya dicek di browser (CWE-521) | Low | Terbuka |
+| A07-003 | Panjang password minimal hanya dicek di browser (CWE-521) | Low | Diperbaiki |
 | A02-001 | CSP masih `unsafe-inline` untuk script, sesi disimpan di localStorage | Low | Terbuka |
 | A06-003 | Tipe file upload hanya dicek dari tipe yang diklaim (CWE-434) | Low | Diterima (bucket privat, hanya tipe gambar) |
 | A06-004 | Dokumen identitas disimpan tanpa batas waktu | Low | Terbuka |
@@ -28,6 +28,7 @@ Tingkat keyakinan High untuk A06, A09, A10, A07-002, dan A02-001. Medium untuk A
 - A06-001: trigger `private.reverify_kost` kini mencakup `campus`, `walk_minutes`, `kost_type`. Uji: status kembali `menunggu`.
 - A06-002: hak `delete` pada `public.kost` dan policy-nya dicabut. Uji: ditolak.
 - A09-001: `log_document_view` mencatat ke `audit_logs` sebelum tautan dibuat. Keterbatasan: admin yang memanggil Storage API langsung tidak tercatat.
+- A07-003: panjang password minimal di Supabase Auth diset 10 (pengaturan dashboard, belum diuji lewat API).
 - A10-001: pesan gagal ditampilkan di halaman Booking dan Admin.
 
 ## Yang sudah diuji dan ditolak
