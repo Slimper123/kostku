@@ -7,12 +7,14 @@ import { useProfile } from "@/lib/useProfile";
 export default function Akun() {
   const profile = useProfile();
   const [rows, setRows] = useState([]);
+  const [msg, setMsg] = useState("");
   const load = () => supabase.from("bookings").select("*, kost(name)").eq("tenant_id", profile.id)
     .order("created_at", { ascending: false }).then(({ data }) => setRows(data ?? []));
   useEffect(() => { if (profile) load(); }, [profile?.id]);
 
   async function cancel(id) {
-    await supabase.rpc("set_booking_status", { p_booking: id, p_status: "dibatalkan" });
+    const { error } = await supabase.rpc("set_booking_status", { p_booking: id, p_status: "dibatalkan" });
+    setMsg(error ? "Gagal membatalkan. Muat ulang lalu coba lagi." : "");
     load();
   }
 
@@ -21,6 +23,7 @@ export default function Akun() {
   return (
     <>
       <h1 className="text-2xl font-bold">Booking saya</h1>
+      {msg && <p role="alert" className="mt-2 text-sm text-warn">{msg}</p>}
       {!rows.length && <p className="card mt-4 p-6 text-muted">Belum ada booking. <Link href="/" className="text-brand underline">Cari kost</Link></p>}
       <ul className="mt-4 space-y-3">
         {rows.map((b) => (

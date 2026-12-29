@@ -83,7 +83,7 @@ export default function Pemilik() {
       </section>
       <form id="form-kost" key={editing?.id ?? "baru"} onSubmit={save} className="card space-y-3 p-5">
         <h2 className="text-xl font-bold">{editing ? `Edit ${editing.name}` : "Pasang kost"}</h2>
-        {editing && <p className="text-sm text-muted">Mengubah nama, daerah, alamat, atau harga membuat kost perlu diverifikasi ulang.</p>}
+        {editing && <p className="text-sm text-muted">Mengubah nama, daerah, alamat, harga, kampus, jarak, atau tipe membuat kost perlu diverifikasi ulang.</p>}
         {input("name", "Nama kost", { minLength: 3, maxLength: 100 })}
         {input("area", "Daerah", { maxLength: 80, placeholder: "Kemanggisan" })}
         {input("address", "Alamat", { maxLength: 250 })}
