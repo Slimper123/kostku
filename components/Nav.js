@@ -11,6 +11,7 @@ export default function Nav() {
         <Link href="/" className="mr-auto text-xl font-bold text-brand">KostKu</Link>
         {profile?.role === "pemilik" && <Link href="/pemilik">Kost saya</Link>}
         {profile?.role === "admin" && <Link href="/admin">Admin</Link>}
+        {profile && profile.role !== "admin" && <Link href="/verifikasi">Verifikasi</Link>}
         {profile && <Link href="/akun">Booking saya</Link>}
         {profile ? (
           <button className="btn-outline" onClick={() => supabase.auth.signOut()}>Keluar</button>

@@ -1,10 +1,13 @@
 "use client";
+import Link from "next/link";
+import { useVerification } from "@/lib/useVerification";
 import { useEffect, useState } from "react";
 import { supabase, rupiah, FACILITIES } from "@/lib/supabase";
 import { useProfile } from "@/lib/useProfile";
 
 export default function Pemilik() {
   const profile = useProfile();
+  const [verif] = useVerification(profile?.id);
   const [kost, setKost] = useState([]);
   const [requests, setRequests] = useState([]);
   const [msg, setMsg] = useState("");
@@ -91,7 +94,8 @@ export default function Pemilik() {
           {FACILITIES.map((x) => <label key={x} className="flex min-h-11 items-center gap-2"><input type="checkbox" name="facilities" value={x} defaultChecked={editing?.facilities.includes(x)} />{x}</label>)}
         </fieldset>
         <label className="block"><span className="label">Deskripsi dan aturan</span><textarea name="description" defaultValue={editing?.description} maxLength={2000} rows={4} className="field py-2" /></label>
-        <button className="btn w-full">{editing ? "Simpan perubahan" : "Simpan"}</button>
+        {!editing && verif !== "terverifikasi" && <p className="text-sm text-warn">Untuk pasang kost baru, <Link href="/verifikasi" className="underline">verifikasi data diri</Link> dulu.</p>}
+        <button disabled={!editing && verif !== "terverifikasi"} className="btn w-full">{editing ? "Simpan perubahan" : "Simpan"}</button>
         {editing && <button type="button" className="btn-outline w-full" onClick={() => setEditing(null)}>Batal</button>}
         {msg && <p role="status" className="text-sm">{msg}</p>}
       </form>

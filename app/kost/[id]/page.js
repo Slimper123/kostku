@@ -4,11 +4,13 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase, rupiah, today } from "@/lib/supabase";
 import { useProfile } from "@/lib/useProfile";
+import { useVerification } from "@/lib/useVerification";
 import Photo from "@/components/Photo";
 
 export default function Detail() {
   const { id } = useParams();
   const profile = useProfile();
+  const [verif] = useVerification(profile?.id);
   const [k, setK] = useState(undefined);
   const [start, setStart] = useState("");
   const [months, setMonths] = useState(6);
@@ -54,7 +56,8 @@ export default function Detail() {
                 {[1, 3, 6, 12].map((m) => <option key={m} value={m}>{m} bulan</option>)}
               </select></label>
             {profile === null && <Link href="/masuk" className="btn w-full">Masuk untuk booking</Link>}
-            {profile?.role === "pencari" && <button className="btn w-full" disabled={busy || !k.rooms_available}>Ajukan booking</button>}
+            {profile?.role === "pencari" && verif !== undefined && verif !== "terverifikasi" && <Link href="/verifikasi" className="btn w-full">Verifikasi data diri dulu</Link>}
+            {profile?.role === "pencari" && verif === "terverifikasi" && <button className="btn w-full" disabled={busy || !k.rooms_available}>Ajukan booking</button>}
             {profile && profile.role !== "pencari" && <p className="text-sm text-muted">Booking hanya untuk akun pencari.</p>}
             {msg && <p role="status" className="text-sm">{msg}</p>}
             <p className="text-xs text-muted">Belum ada biaya sebelum pemilik setuju.</p>
