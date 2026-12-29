@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0f766e;
+  --color-deep: #134e4a;
+  --color-soft: #ccfbf1;
+  --color-page: #f4f9f8;
+  --color-line: #d5e5e2;
+  --color-ink: #10302d;
+  --color-muted: #47625e;
+  --color-warn: #92400e;
+}
+
+body { background: var(--color-page); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .field { @apply min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm; }
+  .label { @apply mb-1 block text-xs font-medium text-muted; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white disabled:opacity-50; }
+  .btn-outline { @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-brand bg-white px-4 text-sm font-semibold text-brand disabled:opacity-50; }
+  .chip { @apply min-h-11 rounded-full border border-line bg-white px-4 text-sm font-medium text-muted; }
+  .chip-on { @apply border-brand bg-soft text-deep; }
+}
